@@ -46,6 +46,14 @@ export const getRoles = async (req, res) => {
 }
 
 // POST /api/login  -> valida usuario y clave, genera el TOKEN y devuelve el menú de SU rol
+
+app.post('/api/login', (req, res) => {
+    console.log("¡LLEGÓ LA PETICIÓN POST!"); // <--- Agrega esto
+    console.log("Datos recibidos:", req.body); // <--- Y esto
+    
+    // ... resto de tu código
+});
+
 export const postLogin = async (req, res) => {
     try {
         const { usuario, clave } = req.body || {};
