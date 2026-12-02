@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { Router } from 'express';
 import {
     getPedidos,
@@ -22,7 +21,7 @@ router.patch('/pedidos/:id/estado', patchEstadoPedido);
 router.patch('/pedidos/:id', patchPedido);
 router.delete('/pedidos/:id', deletePedido);
 
-=======
+
 import { Router } from 'express';
 import {
     getPedidos,
