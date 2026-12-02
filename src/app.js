@@ -1,4 +1,5 @@
 import express from 'express';
+import { conmysql } from './bd.js';
 import cors from 'cors';
 import { CORS_ORIGINS } from './config.js';
 import { UPLOADS_DIR } from './middlewares/upload.js';
@@ -20,6 +21,16 @@ app.use(cors({
 }));
 
 app.use(express.json());
+
+app.get('/api/health', async (_req, res) => {
+    try {
+        await conmysql.query('SELECT 1');
+        res.status(200).json({ status: 'ok', database: 'connected' });
+    } catch (error) {
+        console.error('Health check database error:', error.message);
+        res.status(503).json({ status: 'error', database: 'unavailable' });
+    }
+});
 
 //servidor de archivos: las imágenes quedan disponibles en /uploads/...
 app.use('/uploads', express.static(UPLOADS_DIR));
