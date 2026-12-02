@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+ HEAD
 import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -35,7 +35,6 @@ const upload = multer({
   limits: { fileSize: 2 * 1024 * 1024 } // máximo 2 MB
 });
 
-=======
 import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -72,5 +71,5 @@ const upload = multer({
   limits: { fileSize: 2 * 1024 * 1024 } // máximo 2 MB
 });
 
->>>>>>> 2e094ff77249a5a8fe174f06ddfe9d7bea8e01d3
+2e094ff77249a5a8fe174f06ddfe9d7bea8e01d3
 export default upload;
