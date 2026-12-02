@@ -45,5 +45,5 @@ router.patch('/pedidos/:id/estado', patchEstadoPedido);
 router.patch('/pedidos/:id', patchPedido);
 router.delete('/pedidos/:id', deletePedido);
 
->>>>>>> 2e094ff77249a5a8fe174f06ddfe9d7bea8e01d3
+2e094ff77249a5a8fe174f06ddfe9d7bea8e01d3
 export default router;
