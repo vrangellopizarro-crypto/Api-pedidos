@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { conmysql } from "../bd.js";
@@ -154,7 +154,7 @@ export const getMenusXRol = async (req, res) => {
         console.error(error);
         res.status(500).json({ message: "Error al obtener los menús del rol" });
     }
-=======
+
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { conmysql } from "../bd.js";
@@ -307,5 +307,5 @@ export const getMenusXRol = async (req, res) => {
         console.error(error);
         res.status(500).json({ message: "Error al obtener los menús del rol" });
     }
->>>>>>> 2e094ff77249a5a8fe174f06ddfe9d7bea8e01d3
+2e094ff77249a5a8fe174f06ddfe9d7bea8e01d3
 }
