@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title>Card</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @for(objM of mercaderia; track objM){
+  <ion-card >
+    <img [src]=objM.foto>
+    <ion-card-header>
+      <ion-card-title class="textoCentrado"> {{objM.titulo}} </ion-card-title>
+      <ion-card-subtitle> {{objM.subtitulo}}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label>TALLA: {{objM.talla}}</ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>PRECIO: $ {{objM.precio}}</ion-label>
+      </ion-item>
+    </ion-card-content>
+    <ion-segment color="danger">
+      <ion-segment-button (click)="procesar(objM.titulo)">
+        <ion-icon name="happy-outline"></ion-icon>
+      </ion-segment-button>
+      <ion-segment-button (click)="procesar(objM)">
+        <ion-icon name="heart"></ion-icon>
+      </ion-segment-button>
+       <ion-segment-button>
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-segment-button>
+
+
+    </ion-segment>
+  </ion-card>
+  }
+
+
+</ion-content>

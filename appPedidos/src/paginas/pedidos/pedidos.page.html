@@ -1,0 +1,112 @@
+<ion-header class="orders-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" routerLink="/principal" aria-label="Volver al menú principal">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Pedidos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" aria-label="Actualizar pedidos" (click)="cargarPedidos()">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar class="orders-search">
+    <ion-searchbar
+      placeholder="Buscar número, cliente o vendedor"
+      [debounce]="180"
+      (ionInput)="busqueda.set($event.detail.value ?? '')"
+      aria-label="Buscar pedidos"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="orders-content" [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="orders-shell">
+    <header class="orders-heading">
+      <div>
+        <p class="eyebrow">Historial</p>
+        <h1>Pedidos realizados</h1>
+        <p>Consulta los pedidos guardados y revisa sus productos.</p>
+      </div>
+      @if (!cargando() && !error()) {
+        <span class="orders-count">{{ pedidosFiltrados().length }} pedidos</span>
+      }
+    </header>
+
+    @if (cargando() && pedidos().length === 0) {
+      <div class="orders-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando pedidos...</span></div>
+    } @else if (error()) {
+      <div class="orders-state orders-error">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <p>{{ error() }}</p>
+        <ion-button fill="outline" (click)="cargarPedidos()">Reintentar</ion-button>
+      </div>
+    } @else {
+      <section class="orders-list" aria-label="Pedidos realizados">
+        @for (pedido of pedidosFiltrados(); track pedido.ped_id) {
+          <article class="order-card" [class.expanded]="pedidoAbiertoId() === pedido.ped_id">
+            <button
+              class="order-summary"
+              type="button"
+              [attr.aria-expanded]="pedidoAbiertoId() === pedido.ped_id"
+              (click)="alternarDetalle(pedido)"
+            >
+              <span class="order-main">
+                <span class="order-number">{{ pedido.ped_numero }}</span>
+                <span class="order-client">{{ pedido.cli_nombre }}</span>
+                <span class="order-meta">{{ fecha(pedido.ped_fecha) }} · {{ pedido.vendedor }}</span>
+              </span>
+              <span class="order-side">
+                <span class="status-pill" [class]="estadoClase(pedido)">{{ pedido.ped_estado }}</span>
+                <strong>{{ dinero(pedido.total) }}</strong>
+                <span class="order-items">{{ pedido.total_items }} artículos</span>
+              </span>
+              <ion-icon
+                class="expand-icon"
+                [name]="pedidoAbiertoId() === pedido.ped_id ? 'chevron-up-outline' : 'chevron-down-outline'"
+              ></ion-icon>
+            </button>
+
+            @if (pedidoAbiertoId() === pedido.ped_id) {
+              <div class="order-detail">
+                @if (cargandoDetalle()) {
+                  <div class="detail-state"><ion-spinner name="crescent"></ion-spinner><span>Cargando detalle...</span></div>
+                } @else if (errorDetalle()) {
+                  <div class="detail-error">
+                    <span>{{ errorDetalle() }}</span>
+                    <ion-button fill="clear" (click)="cargarDetalle(pedido.ped_id)">Reintentar</ion-button>
+                  </div>
+                } @else if (detalle(); as pedidoDetalle) {
+                  <div class="detail-head">
+                    <span>Producto</span><span>Cant.</span><span>Precio</span><span>Subtotal</span>
+                  </div>
+                  @for (linea of pedidoDetalle.detalle; track linea.det_id) {
+                    <div class="detail-line">
+                      <span class="detail-product"><strong>{{ linea.prod_nombre }}</strong><small>{{ linea.prod_codigo }}</small></span>
+                      <span>{{ linea.det_cantidad }}</span>
+                      <span>{{ dinero(linea.det_precio) }}</span>
+                      <strong>{{ dinero(linea.det_subtotal) }}</strong>
+                    </div>
+                  }
+                  @if (pedidoDetalle.ped_observacion) {
+                    <p class="order-observation"><strong>Observación:</strong> {{ pedidoDetalle.ped_observacion }}</p>
+                  }
+                }
+              </div>
+            }
+          </article>
+        } @empty {
+          <div class="orders-state empty-orders">
+            <p>{{ pedidos().length ? 'No hay pedidos que coincidan con la búsqueda.' : 'Todavía no hay pedidos guardados.' }}</p>
+          </div>
+        }
+      </section>
+    }
+  </main>
+</ion-content>

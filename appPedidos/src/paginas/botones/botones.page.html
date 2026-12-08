@@ -1,0 +1,37 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-title>Botones</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+<ion-button expand="block" color="secondary" (click)="fun_saludar()" >Saludar</ion-button> 
+
+ <ion-button expand="full">Full</ion-button>
+  
+ <ion-button shape="round" expand="full" color="warning">Round</ion-button>
+
+ <ion-button shape="round" size="large">
+  <ion-icon slot="icon-only" name="accessibility-outline" color="light" class="miIcono"></ion-icon>
+
+</ion-button>
+
+<ion-button fill="clear">Card</ion-button>
+<ion-button fill="outline" shape="round">Outline</ion-button>
+
+<ion-button>
+  Right Icon
+  <ion-icon slot="end" name="heart"></ion-icon>
+</ion-button>
+
+</ion-content>
+
+<ion-footer mode="ios">
+  <ion-toolbar color="secondary">
+    <ion-title>UPSE</ion-title>
+  </ion-toolbar>
+</ion-footer>
+

@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="medium" >
+    <ion-title>Principal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <!-- Primera fila -->
+    <ion-row>
+      <ion-col size="6">
+        <ion-button expand="block" class="btn-navegacion"
+          (click)="irClientes()">
+          <div class="btn-contenido">
+            <ion-icon name="people-outline"></ion-icon>
+            <strong>CLIENTES</strong>
+            <small>Gestión de clientes</small>
+          </div>
+        </ion-button>
+      </ion-col>
+
+      <ion-col size="6">
+        <ion-button expand="block" class="btn-navegacion"
+          (click)="irProductos()">
+          <div class="btn-contenido">
+            <ion-icon name="cube-outline"></ion-icon>
+            <strong>PRODUCTOS</strong>
+            <small>Gestión de productos</small>
+          </div>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+
+    <!-- Segunda fila -->
+    <ion-row>
+      <ion-col size="6">
+        <ion-button expand="block" class="btn-navegacion"
+          (click)="irCatalogo()">
+          <div class="btn-contenido">
+            <ion-icon name="storefront-outline"></ion-icon>
+            <strong>CATALOGO</strong>
+            <small>Explorar productos y crear pedidos</small>
+          </div>
+        </ion-button>
+      </ion-col>
+
+      <ion-col size="6">
+        <ion-button expand="block" class="btn-navegacion"
+          (click)="irPedidos()">
+          <div class="btn-contenido">
+            <ion-icon name="receipt-outline"></ion-icon>
+            <strong>PEDIDOS</strong>
+            <small>Ver pedidos realizados</small>
+          </div>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

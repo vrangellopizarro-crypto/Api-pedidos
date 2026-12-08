@@ -1,0 +1,13 @@
+services:
+  - type: static
+    name: app-pedidos-frontend
+    rootDir: appPedidos
+    buildCommand: npm ci && npm run build
+    staticPublishPath: www
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

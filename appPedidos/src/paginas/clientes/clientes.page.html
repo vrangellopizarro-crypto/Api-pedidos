@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Clientes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button aria-label="Cerrar sesión" (click)="auth.logout()">
+        <ion-icon slot="icon-only" name="log-out-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  
+      <ion-button slot="end" aria-label="Añadir cliente" (click)="fun_add()">
+        <ion-icon slot="start" name="add-outline" aria-hidden="true"></ion-icon>
+        Añadir
+      </ion-button>
+
+
+
+    
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar por nombre, cédula, ciudad..."
+      [debounce]="250"
+      (ionInput)="buscar($event)"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="sesion">
+    <ion-note>{{ auth.usuario()?.usr_nombre }} · {{ auth.rol()?.rol_nombre }}</ion-note>
+  </div>
+
+  @if (cargando() && clientes().length === 0) {
+    <div class="centro">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else if (error()) {
+    <div class="centro">
+      <p>{{ error() }}</p>
+      <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+    </div>
+  } @else {
+    <ion-list>
+      @for (c of filtrados(); track c.cli_id) {
+        <ion-item>
+          <ion-label>
+            <h2>{{ c.cli_nombre }}</h2>
+            <p>{{ c.cli_identificacion }} · {{ c.cli_ciudad }}</p>
+            <p>{{ c.cli_telefono }} · {{ c.cli_correo }}</p>
+          </ion-label>
+          @if (!c.cli_activo) {
+            <ion-badge slot="end" color="medium">Inactivo</ion-badge>
+          }
+          <ion-button slot="end" fill="clear" [attr.aria-label]="'Editar ' + c.cli_nombre" (click)="fun_editarCliente(c)">
+            <ion-icon slot="icon-only" name="create-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-item>
+      } @empty {
+        <ion-item>
+          <ion-label>No se encontraron clientes</ion-label>
+        </ion-item>
+      }
+    </ion-list>
+
+    <div class="total">
+      <ion-note>{{ filtrados().length }} de {{ clientes().length }} clientes</ion-note>
+    </div>
+  }
+</ion-content>

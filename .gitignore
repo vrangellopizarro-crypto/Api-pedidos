@@ -5,3 +5,8 @@ uploads/
 .DS_Store
 2e094ff77249a5a8fe174f06ddfe9d7bea8e01d3
 Thumbs.db
+
+# Ionic frontend build output and local dependencies
+appPedidos/node_modules/
+appPedidos/.angular/
+appPedidos/www/
