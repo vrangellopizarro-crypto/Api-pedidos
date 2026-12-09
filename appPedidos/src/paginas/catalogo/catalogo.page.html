@@ -91,8 +91,9 @@
       </section>
     }
   </main>
+</ion-content>
 
-  <ion-modal class="cart-modal" [isOpen]="carritoAbierto()" (didDismiss)="cerrarCarrito()">
+<ion-modal class="cart-modal" [isOpen]="carritoAbierto()" (didDismiss)="cerrarCarrito()">
     <ng-template>
       <ion-header>
         <ion-toolbar class="cart-toolbar">
@@ -220,4 +221,3 @@
       </ion-content>
     </ng-template>
   </ion-modal>
-</ion-content>

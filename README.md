@@ -20,7 +20,7 @@ Después de desplegar el API con los archivos de `src/uploads/`, ejecuta una vez
 
 ## Android
 
-La APK de instalación generada para la versión 1.1 está en `downloads/appPedidos-1.1.apk`. La app conserva el mismo identificador Android que la versión anterior.
+La APK de instalación generada para la versión 1.1 está en `downloads/appPedidos-1.1.apk`. La app conserva el mismo identificador Android que la versión anterior. La siguiente versión debe incrementar `versionCode` y `versionName` en `appPedidos/android/app/build.gradle`.
 
 Para actualizar el APK después de modificar el frontend:
 
