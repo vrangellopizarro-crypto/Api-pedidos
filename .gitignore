@@ -1,6 +1,6 @@
 node_modules/
 .env
-uploads/
+/uploads/
 *.log
 .DS_Store
 2e094ff77249a5a8fe174f06ddfe9d7bea8e01d3

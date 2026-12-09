@@ -111,11 +111,13 @@ export const putProducto = async (req, res) => {
             return res.status(400).json({ message: "prod_codigo y prod_nombre son obligatorios" });
         }
 
+        const imagen = req.file ? `/uploads/${req.file.filename}` : prod_imagen ?? null;
+
         const [result] = await conmysql.query(
             `update productos set
                 prod_codigo=?, prod_nombre=?, prod_descripcion=?, prod_stock=?, prod_stock_min=?, prod_precio=?, prod_activo=?, prod_imagen=?
              where prod_id=?`,
-            [prod_codigo, prod_nombre, prod_descripcion ?? null, prod_stock ?? 0, prod_stock_min ?? 0, prod_precio ?? 0, prod_activo ?? 1, prod_imagen ?? null, id]
+            [prod_codigo, prod_nombre, prod_descripcion ?? null, prod_stock ?? 0, prod_stock_min ?? 0, prod_precio ?? 0, prod_activo ?? 1, imagen, id]
         );
 
         if (result.affectedRows === 0) {
@@ -128,18 +130,25 @@ export const putProducto = async (req, res) => {
     }
 }
 
-//modificar un producto (solo los campos enviados) --PATCH
+// modificar un producto (solo los campos enviados) --PATCH
 export const patchProducto = async (req, res) => {
     try {
         const { id } = req.params;
-        const campos = Object.keys(req.body).filter(c => CAMPOS.includes(c));
+        const datos = { ...req.body };
+
+        // Si se subió una imagen con Multer, guardar su ruta en prod_imagen
+        if (req.file) {
+            datos.prod_imagen = `/uploads/${req.file.filename}`;
+        }
+
+        const campos = Object.keys(datos).filter(c => CAMPOS.includes(c));
 
         if (campos.length === 0) {
             return res.status(400).json({ message: "No se enviaron campos válidos para actualizar" });
         }
 
         const set = campos.map(c => `${c}=?`).join(", ");
-        const valores = campos.map(c => req.body[c]);
+        const valores = campos.map(c => datos[c]);
 
         const [result] = await conmysql.query(
             `update productos set ${set} where prod_id=?`,
@@ -149,13 +158,15 @@ export const patchProducto = async (req, res) => {
         if (result.affectedRows === 0) {
             return res.status(404).json({ message: "Producto no encontrado" });
         }
-        res.json({ message: "Producto actualizado parcialmente" });
+        res.json({
+            message: "Producto actualizado parcialmente",
+            prod_imagen: datos.prod_imagen
+        });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: "Error al actualizar el producto" });
     }
-}
-
+};
 //eliminar un producto --DELETE
 export const deleteProducto = async (req, res) => {
     try {
